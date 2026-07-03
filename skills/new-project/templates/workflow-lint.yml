@@ -1,0 +1,37 @@
+# Copy to <project>/.github/workflows/lint.yml
+# Check mode only — NEVER auto-fix in CI. Replace commands with the stack's real ones.
+# See REFERENCE.md "GitHub Actions conventions".
+name: lint
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # --- Set up the language toolchain ---
+      # - uses: actions/setup-node@v4
+      #   with:
+      #     node-version: "22"
+      #     cache: "npm"
+
+      # --- Install dependencies (no build/scripts needed for linting) ---
+      # run: <install command>
+
+      - name: Format check
+        run: echo "REPLACE, e.g. prettier --check . / pint --test / gofmt -l ."
+
+      - name: Lint
+        run: echo "REPLACE, e.g. eslint . / golangci-lint run"
+
+      - name: Type check
+        run: echo "REPLACE or remove, e.g. tsc --noEmit"

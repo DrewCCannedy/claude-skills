@@ -1,0 +1,18 @@
+# Copy to <project>/.github/dependabot.yml
+# Add one `- package-ecosystem` block per manifest present in the repo.
+# Ecosystem values: npm | composer | pip | gomod | cargo | bundler | github-actions
+# See REFERENCE.md "Dependabot ecosystems".
+version: 2
+updates:
+  # --- Replace with the project's package manager (e.g. npm, composer, pip, gomod, cargo) ---
+  - package-ecosystem: "PACKAGE_ECOSYSTEM"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+
+  # --- Always keep GitHub Actions up to date ---
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

@@ -33,7 +33,7 @@ Claude will pick the skill up automatically and invoke it when its description m
 
 | Skill | Description |
 |-------|-------------|
-| _(none yet)_ | |
+| [`new-project`](skills/new-project/) | Bootstrap a fresh project in any stack from its latest official installer — scaffolds official AI tooling, dev tooling (format/lint, pre-commit, GitHub Actions, Dependabot), git, and a GitHub remote, then smoke-tests it. |
 
 ## License
 

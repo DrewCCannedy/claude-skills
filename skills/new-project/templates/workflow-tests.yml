@@ -1,0 +1,32 @@
+# Copy to <project>/.github/workflows/tests.yml
+# Skeleton — replace the setup + commands with the stack's real ones.
+# See REFERENCE.md "GitHub Actions conventions".
+name: tests
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master, develop]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # --- Set up the language toolchain (e.g. actions/setup-node, setup-php, setup-go) ---
+      # - uses: actions/setup-node@v4
+      #   with:
+      #     node-version: "22"
+      #     cache: "npm"
+
+      # --- Install dependencies ---
+      # run: <install command, e.g. npm ci>
+
+      # --- Build if the stack requires it ---
+      # run: <build command>
+
+      # --- Run the test suite ---
+      - name: Run tests
+        run: echo "REPLACE with the test command, e.g. npm test / pest / go test ./..."
