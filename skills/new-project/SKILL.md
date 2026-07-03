@@ -41,11 +41,13 @@ Present one approval block, with recommended defaults, covering:
 
 ### 4. Execute on approval, in order
 1. Run the official installer **non-interactively** → project in cwd.
-2. Run any official **AI installer**; write **`CLAUDE.md`** (and `AGENTS.md` if the stack expects it) documenting stack + versions and the setup/run/test commands — see [REFERENCE.md](REFERENCE.md).
-3. Add formatter + linter config, `.editorconfig`, `.gitattributes` (from `templates/`).
-4. Wire **stack-native pre-commit** (format + lint on staged files).
-5. Add `.github/workflows/tests.yml`, `.github/workflows/lint.yml`, `.github/dependabot.yml` (from `templates/`, filled per ecosystem).
-6. `git init`, initial commit, then `gh repo create <name> --public|--private --source=. --remote=origin --push`.
+2. **`git init`** now (no remote yet). Do this *before* pre-commit — hook managers like Husky need a git repo to wire into.
+3. **Inspect what the starter kit already ships** and only add what's missing (modern kits often include the formatter, linter, `.editorconfig`, `.gitattributes`, CI workflows, and Dependabot already — don't duplicate them).
+4. Run any official **AI installer**. If it writes its own `CLAUDE.md`/`AGENTS.md` (e.g. Boost), **complement** it — prepend a short project header (stack + versions + setup/run/test commands + gotchas), don't regenerate. Otherwise write `CLAUDE.md` yourself — see [REFERENCE.md](REFERENCE.md).
+5. Add any missing formatter + linter config, `.editorconfig`, `.gitattributes` (from `templates/`).
+6. Wire **stack-native pre-commit** (format + lint on staged files).
+7. Add any missing `.github/workflows/tests.yml`, `.github/workflows/lint.yml`, `.github/dependabot.yml` (from `templates/`, filled per ecosystem).
+8. Initial commit (let the pre-commit hook run), then — if a remote was approved — `gh repo create <name> --public|--private --source=. --remote=origin --push`.
 
 ### 5. Full smoke test
 Install deps → run formatter → run linter → run test suite → briefly boot the dev server → validate the workflow YAML. Capture pass/fail for each.

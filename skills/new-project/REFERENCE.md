@@ -74,13 +74,14 @@ Weekly schedule is a sane default. Add one `- package-ecosystem` block per manif
 
 ## Worked example — Laravel (the user's most common stack)
 
-Reproduces the `salon-laravel` fingerprint. Verify current versions/flags at research time.
+Verified end-to-end with Laravel Installer 5.14 / React starter kit (July 2026). Verify current versions/flags at research time.
 
-1. **Installer** — `laravel new <name>` with the **React starter kit** (Fortify auth + Inertia v2 + React 19 + Tailwind v4 + shadcn + Wayfinder), Pest as the test runner, non-interactive. Confirm the exact flags via `laravel new --help`.
-2. **AI tooling** — install **Laravel Boost** (`composer require laravel/boost --dev`, then its init) → registers the Boost MCP server + curated Laravel skills and Boost guidelines. Write `CLAUDE.md` documenting the project on top.
-3. **Format + lint** — **Pint** (`pint.json` = `{"preset":"laravel"}`), **Prettier** (`.prettierrc` with `prettier-plugin-tailwindcss`, singleQuote, tabWidth 4), **ESLint 9 flat config** (typescript-eslint + react + react-hooks + import + prettier). `.editorconfig` + `.gitattributes` from templates.
-4. **Pre-commit** — Husky + lint-staged: `*.php → vendor/bin/pint`, `*.{js,ts,jsx,tsx} → eslint --fix + prettier --write`, `*.{css,json,yml,yaml} → prettier --write`. Merge-state guard in `.husky/pre-commit`.
-5. **CI** — `tests.yml` (setup-php + setup-node, composer/npm install, `npm run build`, `npm run test`, `./vendor/bin/pest`) and `lint.yml` (check-mode: `pint --test`, `prettier --check`, `eslint`, `tsc --noEmit`).
-6. **Dependabot** — `composer` + `npm` + `github-actions`.
-7. **Git/remote** — `git init`, commit, `gh repo create` (ask public/private), push.
-8. **Smoke test** — `composer setup` (or install + migrate), `composer ci:check` (lint + format + types + tests), briefly boot `composer dev`.
+**The kit already ships most tooling — inspect before adding.** As of 2026 the React starter kit includes: Pint (`pint.json`), Prettier (`.prettierrc` + `prettier-plugin-tailwindcss`), ESLint 9 flat config, `.editorconfig`, `.gitattributes`, **both** CI workflows (`tests.yml`, `lint.yml`), `.github/dependabot.yml`, and **Larastan** (static analysis). It does **not** ship Husky/lint-staged, Boost, or git. So the skill's real additive work is: **git + pre-commit + Boost/CLAUDE.md**.
+
+1. **Installer** — `laravel new <name> --react --pest --database=sqlite --npm --no-interaction` (React kit: Fortify auth + Inertia + React 19 + TS + Tailwind v4 + shadcn + Wayfinder + Pest). Don't use `--git`/`--github` here — create the remote at the end so the first commit includes all tooling. Confirm flags via `laravel new --help`.
+2. **`git init -b main`** — **before** Husky (Husky's `init`/`prepare` needs a git repo; without it you get "`.git can't be found`").
+3. **AI tooling** — `composer require laravel/boost --dev`, then `php artisan boost:install --guidelines --skills --mcp --no-interaction`. Boost writes its **own** `CLAUDE.md` + `AGENTS.md` (guidelines block), `.mcp.json`, `boost.json`, and curated skills under `.claude/skills`. **Complement, don't regenerate**: prepend a short project header to `CLAUDE.md` (project name, stack + versions, `composer setup`/`dev`/`ci:check` commands, pre-commit/CI notes).
+4. **Pre-commit** — `npm i -D husky lint-staged`, `npx husky init`, then `npm run prepare` (wires `core.hooksPath`). Write `.husky/pre-commit` = merge-state guard + `npx lint-staged`. Add lint-staged to `package.json`: `*.php → vendor/bin/pint`, `*.{js,ts,jsx,tsx} → eslint --fix + prettier --write`, `*.{css,json,yml,yaml} → prettier --write`.
+5. **CI / format / lint / Dependabot** — already present from the kit; only add/normalize if missing.
+6. **Commit + remote** — `git add -A && git commit` (pre-commit hook runs), then if approved `gh repo create <name> --public|--private --source=. --remote=origin --push`.
+7. **Smoke test** — `composer ci:check` (`npm run lint:check` + `format:check` + `types:check` + Pest) all green; `./vendor/bin/pest` (39 tests pass on a fresh kit); briefly boot `php artisan serve` / `composer dev` and curl `/` for a 200.
